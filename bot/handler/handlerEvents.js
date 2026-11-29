@@ -13,7 +13,7 @@ function getRole(threadData, senderID) {
 	if (!senderID)
 		return 0;
 	const adminBox = threadData ? threadData.adminIDs || [] : [];
-	return adminBot.includes(senderID) ? 2 : adminBox.includes(senderID) ? 1 : 0;
+	return adminBot.includes(senderID) ? 3 : adminBox.includes(senderID) ? 1 : 0;
 }
 
 function getText(type, reason, time, targetID, lang) {
@@ -44,7 +44,7 @@ function getRoleConfig(utils, command, isGroup, threadData, commandName) {
 	}
 	else if (typeof command.config.role == "object" && !Array.isArray(command.config.role)) {
 		if (!command.config.role.onStart)
-			command.config.role.onStart = 0;
+			command.config.role.onStart = 9;
 		roleConfig = command.config.role;
 	}
 	else {
